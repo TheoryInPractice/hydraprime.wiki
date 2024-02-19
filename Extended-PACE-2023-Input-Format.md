@@ -1,18 +1,28 @@
-We extend the PACE 2023 input format ([PACE 2023 - Input and Output](https://pacechallenge.org/2023/io/)) to 
+We extend the PACE 2023 input format ([PACE 2023 - Input and Output](https://pacechallenge.org/2023/io/)) to accept trigraphs -- graphs with edges *pre-colored* in either black or red. Also, an input file may contain known bounds for twin-width.
 
+- The vertices of an $n$-vertex graph are the numbers $1$ to $n$.
 - The line separator is `\n`.
-- A line starting with `c` is a *comment* and has no semantics
+- A line starting with `c` is a *comment* and has no semantics.
 
 ### p-line
 
-`p twwe {n} {m} [{ub}]`
+`p twwe {n} {m} [{ub} [{lb}]]`
 
 - The first non-comment line is the *p-line*:
   - `twwe` the *problem descriptor* (short for TWin-Width Extended);
-  - `{n}` the number of vertices in $G$;
-  - `{m}` the number of edges in $G$;
-  - `{ub}` (optional) a known upper-bound of the twin-width.
+  - `{n}` the number of vertices ($n$) in $G$;
+  - `{m}` the number of edges ($m$) in $G$;
+  - `{ub}` (optional) a known upper-bound of the twin-width of the input graph.
+  - `{lb}` (optional) a known lower-bound of the twin-width of the input graph.
 - The p-line is unique and no other line starts with `p`.
+
+### Edge list
+
+After the p-line there will be exactly $m$ non-comment lines that encode the edges:
+
+- These are formatted as `{u} {v} [{color}]` and define an edge $uv$ with color `color`.
+  - `{u}` and `{v}` vertex labels (numbers between $1$ and $n$).
+  - `{color}` (optional) 0: black edge (default), 1: red edge
 
 ## Example
 
