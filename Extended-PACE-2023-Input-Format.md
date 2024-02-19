@@ -1,6 +1,5 @@
 We extend the PACE 2023 input format ([PACE 2023 - Input and Output](https://pacechallenge.org/2023/io/)) to accept trigraphs -- graphs with edges *pre-colored* in either black or red. Also, an input file may contain known bounds for twin-width.
 
-- The vertices of an $n$-vertex graph have non-negative integer labels ($0 \leq i < 2^{32}$).
 - The line separator is `\n`.
 - A line starting with `c` is a *comment* and has no semantics.
 
@@ -20,16 +19,15 @@ We extend the PACE 2023 input format ([PACE 2023 - Input and Output](https://pac
 
 `v {v}`
 
-After the p-line there will be exactly $n$ non-comment lines that encode vertex labels:
-
-- Defines a vertex labeled `{v}`.
+- After the p-line there will be exactly $n$ non-comment lines that encode vertex labels.
+- The vertices in $G$ are labeled by non-negative integers $[0, 2^{32})$, not necessarily consecutive.
+  - `{v}` a vertex label
 
 ### Edge list
 
 `e {u} {v} [{color}]`
 
-After the vertex list there will be exactly $m$ non-comment lines that encode the edges:
-
+- After the vertex list there will be exactly $m$ non-comment lines that encode the edges:
 - Defines an edge $uv$ with color `color`.
   - `{u}` and `{v}` vertex labels
   - `{color}` (optional) either `0` or `1`:
