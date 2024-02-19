@@ -1,6 +1,6 @@
 We extend the PACE 2023 input format ([PACE 2023 - Input and Output](https://pacechallenge.org/2023/io/)) to accept trigraphs -- graphs with edges *pre-colored* in either black or red. Also, an input file may contain known bounds for twin-width.
 
-- The vertices of an $n$-vertex graph are the numbers $1$ to $n$.
+- The vertices of an $n$-vertex graph have non-negative integer labels ($0 \leq i < 2^{32}$).
 - The line separator is `\n`.
 - A line starting with `c` is a *comment* and has no semantics.
 
@@ -16,12 +16,22 @@ We extend the PACE 2023 input format ([PACE 2023 - Input and Output](https://pac
   - `{lb}` (optional) a known lower-bound of the twin-width of the input graph.
 - The p-line is unique and no other line starts with `p`.
 
+### Vertex list
+
+`v {v}`
+
+After the p-line there will be exactly $n$ non-comment lines that encode vertex labels:
+
+- Defines a vertex labeled `{v}`.
+
 ### Edge list
 
-After the p-line there will be exactly $m$ non-comment lines that encode the edges:
+`e {u} {v} [{color}]`
 
-- These are formatted as `{u} {v} [{color}]` and define an edge $uv$ with color `color`.
-  - `{u}` and `{v}` vertex labels (numbers between $1$ and $n$).
+After the vertex list there will be exactly $m$ non-comment lines that encode the edges:
+
+- Defines an edge $uv$ with color `color`.
+  - `{u}` and `{v}` vertex labels
   - `{color}` (optional) either `0` or `1`:
     - 0: black edge [default]
     - 1: red edge
@@ -31,11 +41,17 @@ After the p-line there will be exactly $m$ non-comment lines that encode the edg
 ```
 c This file describes a graph with 6 vertices and 4 edges.
 p tww 6 4 3
-1 2
-2 3 0
+v 1
+v 2
+v 3
+v 4
+v 5
+v 6
+e 1 2
+e 2 3 0
 c This is a comment and will be ignored.
-4 5 1
-4 6 1
+e 4 5 1
+e 4 6 1
 ```
 
 In this example, twin-width is upper-bounded by $3$.
