@@ -22,7 +22,9 @@ After the p-line there will be exactly $m$ non-comment lines that encode the edg
 
 - These are formatted as `{u} {v} [{color}]` and define an edge $uv$ with color `color`.
   - `{u}` and `{v}` vertex labels (numbers between $1$ and $n$).
-  - `{color}` (optional) 0: black edge (default), 1: red edge
+  - `{color}` (optional) either `0` or `1`:
+    - 0: black edge [default]
+    - 1: red edge
 
 ## Example
 
